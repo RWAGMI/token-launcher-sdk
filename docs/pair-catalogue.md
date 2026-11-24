@@ -1,24 +1,39 @@
 # Pair catalog
 
-Snapshot: November 17, 2026. Token facts are shipped in
+Snapshot: November 24, 2026. Token facts are shipped in
 [`src/launch/pairs.ts`](../src/launch/pairs.ts), keyed by chain and token address.
 Symbols are display metadata; use the address when selecting a paired asset.
 
 | Base paired assets | Catalog | Shipped v2 modules |
 | --- | ---: | ---: |
-| Tokenized stocks | 378 | 128 |
+| Tokenized stocks | 416 | 128 |
 | WETH | 1 | 1 |
 | OUSD | 1 | 1 |
 | RWAGMI | 1 | 1 |
 | BAES | 1 | 1 |
-| Total | 382 | 132 |
+| Total | 420 | 132 |
 
-The stock list includes 377 entries from Coinbase's current catalog and the
-previously listed COINc. This update adds 193 stocks and the three non-WETH
-assets omitted from the previous public SDK. Base Sepolia has a separate WETH
+The stock list includes 415 entries from Coinbase's current catalog and the
+previously listed COINc. Version 0.4.1 adds the 38 stock candidates listed since
+November 17; existing identities are retained. Base Sepolia has a separate WETH
 fact and no shipped v2 pair module or v3 deployment.
 
 ## Chain verification
+
+At [Base block 61,488,539](https://basescan.org/block/61488539), the existing
+382 candidates were enabled on v3 and all 38 new candidates were disabled.
+All additions were initialized 8-decimal B20s with no paused features. ANTc
+had issued supply; the other 37 had zero supply. The SDK lists them as candidates
+and only returns them from `readLaunchPairsV3` once enabled and readable.
+
+ANTc: [`0xb20000000000000000000016e38FD364d271Ba28`](https://basescan.org/address/0xb20000000000000000000016e38FD364d271Ba28).
+Its `usdPriceFeed` is the verified Coinbase ANT/USD feed
+[`0xeEDc7412E991a3F2BD693eb2aC7fB0F27d4660dA`](https://basescan.org/address/0xeEDc7412E991a3F2BD693eb2aC7fB0F27d4660dA),
+published by Coinbase's [NAV feed API](https://api.coinbase.com/v1/tokenized-stocks/nav-feeds).
+The quote is already in raw-token units. Read its decimals and update time,
+reject stale or invalid rounds, and do not apply a second multiplier.
+
+The v2 module mapping remains the snapshot verified on November 17:
 
 At [Base block 58,771,641](https://basescan.org/block/58771641), read-only contract
 calls confirmed:
@@ -33,7 +48,7 @@ calls confirmed:
   [v2 locker](https://basescan.org/address/0x68275200408371a3B34D36F1Ce058Cba2423F41F)
   for all 132 modules.
 
-The other 250 stocks are `v3Only`. `resolveLaunchPairs` excludes them from v2
+The other 288 stocks are `v3Only`. `resolveLaunchPairs` excludes them from v2
 even if a caller supplies a module address. For example, HOODc is the 8-decimal
 token [`0xb2000000000000000000006F944897540579D3f2`](https://basescan.org/address/0xb2000000000000000000006F944897540579D3f2)
 and is available through v3 candidate discovery.
@@ -46,7 +61,7 @@ nonzero supply, liquidity, transfer availability or issuer safety.
 ## Prices and integration changes
 
 `defaultOpeningPrice` is a static decimal string in paired-token units per
-launch token. The values were refreshed from the November 17 price snapshot
+launch token. The values were refreshed from the November 24 price snapshot
 to seed a roughly $6,000 opening value for a 100 billion token supply. They are
 editable form defaults and can become stale. Supply a current raw-token USD
 reference when building a v3 launch using `openingMarketCapUsd`, or explicitly

@@ -104,19 +104,19 @@ describe('curated pair registry', () => {
         f.defaultOpeningPrice,
       ]),
     )
-    expect(byToken.get('WETH')).toBe('0.000000000033')
-    expect(byToken.get('GOOGLc')).toBe('0.00000000021')
-    expect(byToken.get('AAPLc')).toBe('0.00000000017')
+    expect(byToken.get('WETH')).toBe('0.000000000036')
+    expect(byToken.get('GOOGLc')).toBe('0.00000000023')
+    expect(byToken.get('AAPLc')).toBe('0.00000000018')
     // Share prices span too wide a range for one shared stock constant.
-    expect(byToken.get('NVDAc')).toBe('0.00000000039')
-    expect(byToken.get('METAc')).toBe('0.000000000096')
+    expect(byToken.get('NVDAc')).toBe('0.00000000047')
+    expect(byToken.get('METAc')).toBe('0.00000000011')
     expect(byToken.get('AMZNc')).toBe('0.00000000024')
     expect(byToken.get('MSFTc')).toBe('0.00000000012')
-    expect(byToken.get('MSTRc')).toBe('0.00000000058')
-    expect(byToken.get('SNDKc')).toBe('0.000000000074')
-    expect(byToken.get('SPCXc')).toBe('0.00000000044')
-    expect(byToken.get('TSLAc')).toBe('0.00000000016')
-    expect(byToken.get('HOODc')).toBe('0.00000000083')
+    expect(byToken.get('MSTRc')).toBe('0.00000000077')
+    expect(byToken.get('SNDKc')).toBe('0.000000000094')
+    expect(byToken.get('SPCXc')).toBe('0.00000000047')
+    expect(byToken.get('TSLAc')).toBe('0.00000000018')
+    expect(byToken.get('HOODc')).toBe('0.00000000096')
     // Every fact entry must have one, or the form has nothing to seed with.
     for (const f of LAUNCH_PAIR_FACTS) {
       expect(Number(f.defaultOpeningPrice)).toBeGreaterThan(0)
@@ -145,8 +145,8 @@ describe('curated pair registry', () => {
       'TSLAc',
       'COINc',
     ]))
-    expect(stocks).toHaveLength(378)
-    expect(stocks.filter((f) => f.v3Only)).toHaveLength(250)
+    expect(stocks).toHaveLength(416)
+    expect(stocks.filter((f) => f.v3Only)).toHaveLength(288)
     expect(new Set(stocks.map((f) => f.token.toLowerCase())).size).toBe(stocks.length)
     for (const f of stocks) {
       // 8 decimals, not 18 — the factor-of-10^10 trap the registry exists to close.
@@ -192,6 +192,17 @@ describe('curated pair registry', () => {
     })
     expect(DEFAULT_LAUNCH_PAIR_MODULES[launchPairKey(hood.chainId, hood.token)]).toBeUndefined()
     expect(defaultLaunchPairs(BASE_MAINNET_CHAIN_ID).some((p) => p.token === hood.token)).toBe(false)
+  })
+
+  it('lists ANTc as a v3-only candidate with its verified raw-token NAV feed', () => {
+    expect(LAUNCH_PAIR_FACTS.find((p) => p.symbol === 'ANTc')).toMatchObject({
+      token: getAddress('0xb20000000000000000000016e38fd364d271ba28'),
+      decimals: 8,
+      supportsEthDevBuy: false,
+      v3Only: true,
+      usdPriceFeed: getAddress('0xeedc7412e991a3f2bd693eb2ac7fb0f27d4660da'),
+    })
+    expect(defaultLaunchPairs(BASE_MAINNET_CHAIN_ID).some((p) => p.symbol === 'ANTc')).toBe(false)
   })
 
   it('resolves the stablecoin and ecosystem pairs with their own decimals and risks', () => {

@@ -3,6 +3,18 @@
 All notable changes to this package are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1] - Unreleased
+
+- Add the 38 Coinbase stocks listed since November 17, including ANTc. The
+  catalog now contains 420 Base assets (416 stocks and four other assets),
+  with 288 stocks marked `v3Only`. The 132 v2 module mappings are unchanged.
+- Add ANTc's verified Coinbase ANT/USD Chainlink NAV feed. Its quote already
+  represents a raw token; integrators must not apply the multiplier again.
+- Refresh static opening-price defaults and document the new candidates as
+  pending owner enablement. At Base block 61,488,539 the existing 382 pairs
+  were enabled and all 38 additions were disabled. `readLaunchPairsV3` keeps
+  filtering against live state, so an SDK upgrade alone cannot enable them.
+
 ## [0.4.0] - Unreleased
 
 Refresh the public pair catalog and v2 defaults to the November 17, 2026

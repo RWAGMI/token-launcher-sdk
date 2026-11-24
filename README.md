@@ -73,12 +73,13 @@ supply between them. Compared with v2:
 `DEFAULT_LAUNCHER_V3` holds the Base mainnet stack; `defaultLauncherV3(chainId)`
 returns it, or null where none is deployed.
 
-The SDK catalog contains **382 Base paired assets**: 378 tokenized stocks,
+The SDK catalog contains **420 Base paired assets**: 416 tokenized stocks,
 WETH, OUSD, RWAGMI and BAES. `readLaunchPairsV3` checks those candidates against
 the deployment's live allowlist and reads their metadata. Pass `candidates` to
 check additional addresses; it does not enumerate the onchain allowlist.
-All 382 were enabled at Base block 58,771,641 on November 17, 2026. Enablement
-does not guarantee issued supply, liquidity or unrestricted transfers.
+At Base block 61,488,539 on November 24, 2026, 382 were enabled and the 38 new
+stock candidates were pending owner enablement. An SDK update does not change
+the allowlist. Enablement does not guarantee supply, liquidity or unrestricted transfers.
 See [catalog details and upgrade notes](docs/pair-catalogue.md).
 
 ```ts
@@ -316,10 +317,10 @@ launchable pair" is to disable launching, not to build a reverting transaction.
 
 The Base defaults contain 132 pairs: 128 stocks, WETH, OUSD, RWAGMI and BAES.
 Each module binding and the launcher/locker allowlists were verified at block
-58,771,641 on November 17, 2026. The remaining 250 stocks are marked `v3Only`
+58,771,641 on November 17, 2026. The remaining 288 stocks are marked `v3Only`
 and never resolve for v2, even if a module address is supplied. Re-check live
 state before signing; these defaults are a snapshot. `defaultOpeningPrice` is
-also a static form default, refreshed November 17, 2026, not a live quote.
+also a static form default, refreshed November 24, 2026, not a live quote.
 Only some stocks have a `usdPriceFeed`; provide your own price source for the
 others or display prices in the paired asset's units.
 
