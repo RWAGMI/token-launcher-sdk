@@ -95,9 +95,9 @@ because every product default in this SDK is written for WETH.
 Keeping the two separable is what lets a fork, a private deployment, or a
 cutover window override the modules without forking the pair facts.
 
-The November 24, 2026 catalog contains 420 Base assets (416 stocks and WETH,
+The December 8, 2026 catalog contains 483 Base assets (479 stocks and WETH,
 OUSD, RWAGMI and BAES), plus a Base Sepolia WETH fact. On Base, 132 have v2
-modules verified at block 58,771,641; the remaining 288 are `v3Only` and are
+modules verified at block 58,771,641. The remaining 351 are `v3Only` and are
 excluded by `resolveLaunchPairs`. Opening prices are static snapshot defaults.
 See [pair catalog](pair-catalogue.md) for provenance and upgrade notes.
 

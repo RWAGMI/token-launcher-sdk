@@ -3,6 +3,15 @@
 All notable changes to this package are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.2] - Unreleased
+
+- Add 63 Base stock candidates and their opening-price defaults. These cover
+  the previous 20 RWAGMI additions and the 43 new Coinbase listings. The SDK
+  now includes all 478 stocks returned by Coinbase on December 8, 2026.
+- At Base block 67,504,208 the V3 launcher accepted 440 of 483 candidates.
+  The 43 new listings require owner enablement before `readLaunchPairsV3`
+  returns them. [Pair catalog](docs/pair-catalogue.md)
+
 ## [0.4.1] - Unreleased
 
 - Add the 38 Coinbase stocks listed since November 17, including ANTc. The

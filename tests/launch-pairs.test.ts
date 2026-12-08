@@ -145,8 +145,8 @@ describe('curated pair registry', () => {
       'TSLAc',
       'COINc',
     ]))
-    expect(stocks).toHaveLength(416)
-    expect(stocks.filter((f) => f.v3Only)).toHaveLength(288)
+    expect(stocks).toHaveLength(479)
+    expect(stocks.filter((f) => f.v3Only)).toHaveLength(351)
     expect(new Set(stocks.map((f) => f.token.toLowerCase())).size).toBe(stocks.length)
     for (const f of stocks) {
       // 8 decimals, not 18 — the factor-of-10^10 trap the registry exists to close.

@@ -1,30 +1,30 @@
 # Pair catalog
 
-Snapshot: November 24, 2026. Token facts are shipped in
+The December 8, 2026 catalog is shipped in
 [`src/launch/pairs.ts`](../src/launch/pairs.ts), keyed by chain and token address.
 Symbols are display metadata; use the address when selecting a paired asset.
 
 | Base paired assets | Catalog | Shipped v2 modules |
 | --- | ---: | ---: |
-| Tokenized stocks | 416 | 128 |
+| Tokenized stocks | 479 | 128 |
 | WETH | 1 | 1 |
 | OUSD | 1 | 1 |
 | RWAGMI | 1 | 1 |
 | BAES | 1 | 1 |
-| Total | 420 | 132 |
+| Total | 483 | 132 |
 
-The stock list includes 415 entries from Coinbase's current catalog and the
-previously listed COINc. Version 0.4.1 adds the 38 stock candidates listed since
-November 17; existing identities are retained. Base Sepolia has a separate WETH
-fact and no shipped v2 pair module or v3 deployment.
+The stock list includes all 478 addresses returned by Coinbase on December 8
+and the previously listed COINc. Version 0.4.2 adds 63 candidates to the public
+SDK. Base Sepolia has a separate WETH fact and no shipped v2 pair module or v3
+deployment. [Coinbase stock catalog](https://api.coinbase.com/v1/tokenized-stocks?page_size=500)
 
 ## Chain verification
 
-At [Base block 61,488,539](https://basescan.org/block/61488539), the existing
-382 candidates were enabled on v3 and all 38 new candidates were disabled.
-All additions were initialized 8-decimal B20s with no paused features. ANTc
-had issued supply; the other 37 had zero supply. The SDK lists them as candidates
-and only returns them from `readLaunchPairsV3` once enabled and readable.
+At Base block 67,504,208 the V3 launcher accepted 440 candidates, including
+20 stocks added since the November SDK update. The remaining 43 were initialized
+eight-decimal B20s awaiting owner enablement. All 43 had zero supply at block
+67,498,748. `readLaunchPairsV3` returns an enabled pair once its symbol and
+decimals can be read. [Allowlist snapshot block](https://basescan.org/block/67504208)
 
 ANTc: [`0xb20000000000000000000016e38FD364d271Ba28`](https://basescan.org/address/0xb20000000000000000000016e38FD364d271Ba28).
 Its `usdPriceFeed` is the verified Coinbase ANT/USD feed
@@ -48,7 +48,7 @@ calls confirmed:
   [v2 locker](https://basescan.org/address/0x68275200408371a3B34D36F1Ce058Cba2423F41F)
   for all 132 modules.
 
-The other 288 stocks are `v3Only`. `resolveLaunchPairs` excludes them from v2
+The other 351 stocks are `v3Only`. `resolveLaunchPairs` excludes them from v2
 even if a caller supplies a module address. For example, HOODc is the 8-decimal
 token [`0xb2000000000000000000006F944897540579D3f2`](https://basescan.org/address/0xb2000000000000000000006F944897540579D3f2)
 and is available through v3 candidate discovery.
@@ -61,8 +61,9 @@ nonzero supply, liquidity, transfer availability or issuer safety.
 ## Prices and integration changes
 
 `defaultOpeningPrice` is a static decimal string in paired-token units per
-launch token. The values were refreshed from the November 24 price snapshot
-to seed a roughly $6,000 opening value for a 100 billion token supply. They are
+launch token. Each pair's stored USD reference seeds a roughly $6,000 opening
+value for a 100 billion token supply. The 43 December additions use December 8
+observations of the underlying share price and the onchain B20 multiplier. These are
 editable form defaults and can become stale. Supply a current raw-token USD
 reference when building a v3 launch using `openingMarketCapUsd`, or explicitly
 acknowledge advanced per-pool prices. A quoted stock price and a tokenized
